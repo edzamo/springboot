@@ -1,0 +1,4 @@
+# Versiones de herramientas del repo (SDKMAN). En esta carpeta: `sdk env` las activa; `sdk env install` instala las que falten.
+java=21.0.4-tem
+maven=3.10.2
+gradle=9.2.0
