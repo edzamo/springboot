@@ -7,7 +7,7 @@
 |---|---|---|
 | [`kafka-demo/`](kafka-demo/) | Productor y consumidor con `spring-kafka` (venía de las POCs) | 🟡 **Boot 2.7**: migrar a Boot 4.2 y añadir README, reintentos y DLQ |
 | `amqp-rabbit/` | Exchanges, colas, ack, DLQ con Spring AMQP | ⏳ por crear |
-| `batch-etl/` | Spring Batch: Job, Step, chunk, skip/retry | ⏳ por crear |
+| [`batch-etl/`](batch-etl/) | Spring Batch: Job, Step, chunk, skip y filter, reintento. **1 prueba del flujo completo** | ✅ |
 
 ## Lo que se pregunta siempre
 | Tema | Respuesta corta |

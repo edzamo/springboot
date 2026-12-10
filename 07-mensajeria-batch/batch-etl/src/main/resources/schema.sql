@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS product_clean (
+    name  VARCHAR(40) PRIMARY KEY,
+    price DECIMAL(10,2) NOT NULL
+);

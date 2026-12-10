@@ -29,10 +29,10 @@
 | WebFlux / R2DBC | ✅ base / ⏳ ampliar | [`05-webflux/`](05-webflux/) (`webflux-reactive`, 12 pruebas + guía de entrevista) | Mongo reactivo, `WebClient`, Kotlin/corrutinas, comparación con virtual threads | B |
 | Kafka | 🟡 | `07-mensajeria-batch/kafka-demo` (Boot 2.7) | Migrar a Boot 4.2; errores, reintentos, DLQ | A/B |
 | AMQP (RabbitMQ) | ❌ | — | Exchanges, ack, DLQ (teoría: [`../software-engineering/messaging-streaming/rabbitmq.md`](../software-engineering/messaging-streaming/rabbitmq.md)) | B |
-| Batch | ❌ | — (teoría en `software-engineering`) | Job/Step, chunk, skip/retry | B |
+| Batch | ✅ base | [`07-mensajeria-batch/batch-etl`](07-mensajeria-batch/batch-etl) (1 prueba de flujo completo) | `retry`, reinicio, particionado, listeners | B |
 | Cloud: resiliencia y observabilidad | ✅ base | [`06-cloud-microservicios/resilience-observability`](06-cloud-microservicios/resilience-observability) (6 pruebas) | Gateway, Config Server, bulkhead, exportar trazas | B |
 | Redis / Caching | ❌ | — | `@Cacheable`, Redis | B |
-| Modulith | ❌ | — | Monolito modular, eventos, verificación de límites | B |
+| Modulith | ✅ base | [`08-modulith-arquitectura/modulith-shop`](08-modulith-arquitectura/modulith-shop) (5 pruebas) | Límite roto detectado, `@Externalized` a Kafka | B |
 | AI (Spring AI) | 🟡 | `09-ia/` (demo + MCP) | Salidas estructuradas, tool calling, RAG, memoria, evaluación | B |
 | Integration | ❌ | — | EIP | C |
 | Web Services (SOAP) | ❌ | — | **Útil para banca con sistemas legados** | C |
@@ -58,6 +58,7 @@ Leyenda de prioridad: **A** se pide casi siempre · **B** según el área · **C
 | 10-dic-2026 | **`05-webflux/webflux-reactive`** (12 pruebas) fundiendo `spring-webflux` (26 proyectos); guía de 549 líneas conservada |
 | 10-dic-2026 | **`06-cloud-microservicios/resilience-observability`** (6 pruebas): los 5 errores del post, comprobados. Hallazgo: en Boot 4 los timeouts son `spring.http.clients.*`; nota de `software-engineering` corregida |
 | 10-dic-2026 | POCs depuradas: `demoKafka` → `07-mensajeria-batch/kafka-demo`; 4 retiradas; quedan 2 en `pocs/` |
+| 10-dic-2026 | **`08-modulith-arquitectura/modulith-shop`** (5 pruebas) y **`07-mensajeria-batch/batch-etl`** (Spring Batch 6) |
 | 10-dic-2026 | Escrita `00-historia-y-evolucion.md` (XML → anotaciones, `javax` → `jakarta`, Security, resiliencia, Java) |
 
 ## Qué sigue (cola de trabajo, un tema por sesión)
@@ -70,7 +71,7 @@ Leyenda de prioridad: **A** se pide casi siempre · **B** según el área · **C
 | 5 | `07-mensajeria-batch` | Kafka, AMQP, Batch | — |
 | 6 | `06-cloud` | 🟡 resiliencia y observabilidad ✅ (10-dic); faltan Gateway y Config Server | — |
 | 7 | `05-webflux` | ✅ hecho (10-dic): 12 pruebas; `spring-webflux/` retirado | ✅ |
-| 8 | `08-modulith`, `09-ia` (madurar), `10-explorar` | — | — |
+| 8 | `08-modulith` ✅ (10-dic), `10-explorar` ✅ (índice); `09-ia` madurar ⏳ | — | — |
 | 9 | Cierre | README raíz y resúmenes en `software-engineering` | `inventario-fase0.csv` |
 
 > **Regla:** una carpeta vieja se borra **solo cuando su reemplazo ya existe y compila**. Mientras tanto sigue como referencia.
