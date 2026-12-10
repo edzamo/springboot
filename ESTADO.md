@@ -27,10 +27,10 @@
 | Validation | 🟡 | básica | `@Constraint` propios, grupos | A |
 | Config (`@Value`, perfiles, Config Server) | 🟡 | disperso | Repasar | A |
 | WebFlux / R2DBC | ✅ base / ⏳ ampliar | [`05-webflux/`](05-webflux/) (`webflux-reactive`, 12 pruebas + guía de entrevista) | Mongo reactivo, `WebClient`, Kotlin/corrutinas, comparación con virtual threads | B |
-| Kafka | 🟡 | `pocs/demoKafka` | Productor/consumidor, errores, reintentos, DLQ | A/B |
+| Kafka | 🟡 | `07-mensajeria-batch/kafka-demo` (Boot 2.7) | Migrar a Boot 4.2; errores, reintentos, DLQ | A/B |
 | AMQP (RabbitMQ) | ❌ | — | Exchanges, ack, DLQ (teoría: [`../software-engineering/messaging-streaming/rabbitmq.md`](../software-engineering/messaging-streaming/rabbitmq.md)) | B |
 | Batch | ❌ | — (teoría en `software-engineering`) | Job/Step, chunk, skip/retry | B |
-| Cloud: Gateway, Config, CircuitBreaker | 🟡 | `06-cloud-microservicios/` (solo Function) | Gateway, resiliencia, trazas, probes | B |
+| Cloud: resiliencia y observabilidad | ✅ base | [`06-cloud-microservicios/resilience-observability`](06-cloud-microservicios/resilience-observability) (6 pruebas) | Gateway, Config Server, bulkhead, exportar trazas | B |
 | Redis / Caching | ❌ | — | `@Cacheable`, Redis | B |
 | Modulith | ❌ | — | Monolito modular, eventos, verificación de límites | B |
 | AI (Spring AI) | 🟡 | `09-ia/` (demo + MCP) | Salidas estructuradas, tool calling, RAG, memoria, evaluación | B |
@@ -56,6 +56,8 @@ Leyenda de prioridad: **A** se pide casi siempre · **B** según el área · **C
 | 10-dic-2026 | **`01-core-ioc-di/core-ioc-di`** (DI, scopes, ciclo de vida, config, AOP; 11 pruebas); `spring-basic/` retirado. Entorno fijado con `.sdkmanrc` y Maven 3.10.2 instalado vía SDKMAN |
 | 10-dic-2026 | **`02-web-rest/web-rest`** (API completa, 8 pruebas) fundiendo `spring-boot-mvc` y `spring-documentation` (~84 proyectos de taller) |
 | 10-dic-2026 | **`05-webflux/webflux-reactive`** (12 pruebas) fundiendo `spring-webflux` (26 proyectos); guía de 549 líneas conservada |
+| 10-dic-2026 | **`06-cloud-microservicios/resilience-observability`** (6 pruebas): los 5 errores del post, comprobados. Hallazgo: en Boot 4 los timeouts son `spring.http.clients.*`; nota de `software-engineering` corregida |
+| 10-dic-2026 | POCs depuradas: `demoKafka` → `07-mensajeria-batch/kafka-demo`; 4 retiradas; quedan 2 en `pocs/` |
 | 10-dic-2026 | Escrita `00-historia-y-evolucion.md` (XML → anotaciones, `javax` → `jakarta`, Security, resiliencia, Java) |
 
 ## Qué sigue (cola de trabajo, un tema por sesión)
@@ -66,7 +68,7 @@ Leyenda de prioridad: **A** se pide casi siempre · **B** según el área · **C
 | 3 | `01-core-ioc-di` (con AOP) | ✅ hecho (10-dic): 11 pruebas; `spring-basic/` retirado | ✅ |
 | 4 | `02-web-rest` | ✅ hecho (10-dic): 8 pruebas; `spring-boot-mvc/` y `spring-documentation/` retirados | ✅ |
 | 5 | `07-mensajeria-batch` | Kafka, AMQP, Batch | — |
-| 6 | `06-cloud` | Gateway, resiliencia, observabilidad | — |
+| 6 | `06-cloud` | 🟡 resiliencia y observabilidad ✅ (10-dic); faltan Gateway y Config Server | — |
 | 7 | `05-webflux` | ✅ hecho (10-dic): 12 pruebas; `spring-webflux/` retirado | ✅ |
 | 8 | `08-modulith`, `09-ia` (madurar), `10-explorar` | — | — |
 | 9 | Cierre | README raíz y resúmenes en `software-engineering` | `inventario-fase0.csv` |
