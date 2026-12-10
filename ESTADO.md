@@ -20,7 +20,7 @@
 | Tema | Estado | Dónde está hoy | Qué falta / foco | Prior. |
 |---|---|---|---|---|
 | Core, beans, DI, AOP | ✅ base / ⏳ ampliar | [`01-core-ioc-di/`](01-core-ioc-di/) (`core-ioc-di`, 11 pruebas) | Eventos, `BeanPostProcessor`, perfiles, dependencias circulares | A |
-| Web / REST | 🟡 | `spring-boot-mvc/` (66), `spring-documentation/` (18) | 1 proyecto REST con validación, `ProblemDetail`, CORS, upload, OpenAPI | A |
+| Web / REST | ✅ base / ⏳ ampliar | [`02-web-rest/`](02-web-rest/) (`web-rest`, 8 pruebas) | Capa de servicio + hexagonal, `RestClient`, validaciones propias, HATEOAS | A |
 | Data (JPA) | ✅ base / ⏳ ampliar | [`03-data/`](03-data/) (`jpa-orders`, Boot 4.2, 9 pruebas) | Testcontainers + Flyway, `@Version`, Specification, Redis/caché | A |
 | Security | ✅ base / ⏳ ampliar | [`04-security/`](04-security/) (`security-jwt`, Boot 4.2, 7 pruebas) | Usuarios en BD, OAuth2 login, Authorization Server, filtro JWT propio | A 🎯 |
 | Testing | 🟡 | disperso | Slices, MockMvc, Testcontainers, `StepVerifier` | A |
@@ -54,6 +54,7 @@ Leyenda de prioridad: **A** se pide casi siempre · **B** según el área · **C
 | 10-dic-2026 | Rescatados del borrado de `spring-security/` (eran apps aparte): `pizzeria-data-jpa` → `03-data/`, `PocEcommerce` → `pocs/`, PDF de seguridad → `04-security/`. **Lección:** inspeccionar la carpeta completa antes de retirarla |
 | 10-dic-2026 | **`03-data/jpa-orders`** (Boot 4.2, 9 pruebas: N+1, transacciones, paginación, `@Embeddable`, auditoría). Regla nueva en `PLAN` §1b: consolidar por tema y POCs → estudio |
 | 10-dic-2026 | **`01-core-ioc-di/core-ioc-di`** (DI, scopes, ciclo de vida, config, AOP; 11 pruebas); `spring-basic/` retirado. Entorno fijado con `.sdkmanrc` y Maven 3.10.2 instalado vía SDKMAN |
+| 10-dic-2026 | **`02-web-rest/web-rest`** (API completa, 8 pruebas) fundiendo `spring-boot-mvc` y `spring-documentation` (~84 proyectos de taller) |
 | 10-dic-2026 | Escrita `00-historia-y-evolucion.md` (XML → anotaciones, `javax` → `jakarta`, Security, resiliencia, Java) |
 
 ## Qué sigue (cola de trabajo, un tema por sesión)
@@ -62,7 +63,7 @@ Leyenda de prioridad: **A** se pide casi siempre · **B** según el área · **C
 | 1 | `04-security` | ✅ hecho (10-dic): proyecto Boot 4.2 + READMEs | ✅ `spring-security/` borrado |
 | 2 | `03-data` | ✅ hecho (10-dic): `jpa-orders` con 9 pruebas; pizzería retirada | ✅ |
 | 3 | `01-core-ioc-di` (con AOP) | ✅ hecho (10-dic): 11 pruebas; `spring-basic/` retirado | ✅ |
-| 4 | `02-web-rest` | 1 proyecto REST | `spring-boot-mvc/` (66) y `spring-documentation/` (18) |
+| 4 | `02-web-rest` | ✅ hecho (10-dic): 8 pruebas; `spring-boot-mvc/` y `spring-documentation/` retirados | ✅ |
 | 5 | `07-mensajeria-batch` | Kafka, AMQP, Batch | — |
 | 6 | `06-cloud` | Gateway, resiliencia, observabilidad | — |
 | 7 | `05-webflux` | 1 proyecto | `spring-webflux/` (26) |

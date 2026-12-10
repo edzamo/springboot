@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: web-rest
+  servlet:
+    multipart:
+      max-file-size: 1MB          # límite de subida
+  mvc:
+    problemdetails:
+      enabled: true               # errores estándar RFC 9457 (application/problem+json)
+app:
+  cors:
+    allowed-origins: http://localhost:4200

@@ -89,6 +89,8 @@ class Seguridad {
 | Una arquitectura única en capas | Capas **o hexagonal** (ver [`../software-engineering/software-architectures/`](../software-engineering/software-architectures)) |
 Spring MVC **sigue vigente**; lo que cambió es cómo se organiza alrededor.
 
+**Vistas en el servidor (clásico):** formularios con `@ModelAttribute`, `Model`/`ModelAndView`, JSP o Thymeleaf, sesiones de servidor (`HttpSession`) y `ViewResolver` eran el estándar; hoy el servidor suele ofrecer solo API JSON y el frontend (Angular, React) es aparte. Thymeleaf sigue vivo para páginas de servidor y correos, pero ya no es el caso por defecto.
+
 ## 5. Resiliencia y microservicios
 | Antes | Ahora |
 |---|---|
