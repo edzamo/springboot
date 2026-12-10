@@ -59,6 +59,7 @@ Leyenda de prioridad: **A** se pide casi siempre · **B** según el área · **C
 | 10-dic-2026 | **`06-cloud-microservicios/resilience-observability`** (6 pruebas): los 5 errores del post, comprobados. Hallazgo: en Boot 4 los timeouts son `spring.http.clients.*`; nota de `software-engineering` corregida |
 | 10-dic-2026 | POCs depuradas: `demoKafka` → `07-mensajeria-batch/kafka-demo`; 4 retiradas; quedan 2 en `pocs/` |
 | 10-dic-2026 | **`08-modulith-arquitectura/modulith-shop`** (5 pruebas) y **`07-mensajeria-batch/batch-etl`** (Spring Batch 6) |
+| 10-dic-2026 | **Cierre de la reestructura:** README raíz nuevo (mapa + tabla de proyectos), `00-guia-repaso-entrevista.md` (README anterior conservado), `09-ia/README.md`, inventario borrado |
 | 10-dic-2026 | Escrita `00-historia-y-evolucion.md` (XML → anotaciones, `javax` → `jakarta`, Security, resiliencia, Java) |
 
 ## Qué sigue (cola de trabajo, un tema por sesión)
@@ -72,7 +73,7 @@ Leyenda de prioridad: **A** se pide casi siempre · **B** según el área · **C
 | 6 | `06-cloud` | 🟡 resiliencia y observabilidad ✅ (10-dic); faltan Gateway y Config Server | — |
 | 7 | `05-webflux` | ✅ hecho (10-dic): 12 pruebas; `spring-webflux/` retirado | ✅ |
 | 8 | `08-modulith` ✅ (10-dic), `10-explorar` ✅ (índice); `09-ia` madurar ⏳ | — | — |
-| 9 | Cierre | README raíz y resúmenes en `software-engineering` | `inventario-fase0.csv` |
+| 9 | Cierre | ✅ README raíz nuevo, guía de entrevista conservada, `inventario-fase0.csv` borrado | ✅ |
 
 > **Regla:** una carpeta vieja se borra **solo cuando su reemplazo ya existe y compila**. Mientras tanto sigue como referencia.
 
