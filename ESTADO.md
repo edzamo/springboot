@@ -19,7 +19,7 @@
 ## Mapa de temas
 | Tema | Estado | Dónde está hoy | Qué falta / foco | Prior. |
 |---|---|---|---|---|
-| Core, beans, DI, AOP | ✅ base / ⏳ ampliar | [`01-core-ioc-di/`](01-core-ioc-di/) (`core-ioc-di`, 11 pruebas) | Eventos, `BeanPostProcessor`, perfiles, dependencias circulares | A |
+| Core, beans, DI, AOP | ✅ base / ⏳ ampliar | [`01-core-ioc-di/`](01-core-ioc-di/) (`core-ioc-di`, 15 pruebas) | Eventos, `BeanPostProcessor`, perfiles, dependencias circulares | A |
 | Web / REST | ✅ base / ⏳ ampliar | [`02-web-rest/`](02-web-rest/) (`web-rest`, 8 pruebas) | Capa de servicio + hexagonal, `RestClient`, validaciones propias, HATEOAS | A |
 | Data (JPA) | ✅ base / ⏳ ampliar | [`03-data/`](03-data/) (`jpa-orders`, Boot 4.2, 9 pruebas) | Testcontainers + Flyway, `@Version`, Specification, Redis/caché | A |
 | Security | ✅ base / ⏳ ampliar | [`04-security/`](04-security/) (`security-jwt`, Boot 4.2, 7 pruebas) | Usuarios en BD, OAuth2 login, Authorization Server, filtro JWT propio | A 🎯 |
@@ -61,13 +61,14 @@ Leyenda de prioridad: **A** se pide casi siempre · **B** según el área · **C
 | 10-dic-2026 | **`08-modulith-arquitectura/modulith-shop`** (5 pruebas) y **`07-mensajeria-batch/batch-etl`** (Spring Batch 6) |
 | 10-dic-2026 | **Cierre de la reestructura:** README raíz nuevo (mapa + tabla de proyectos), `00-guia-repaso-entrevista.md` (README anterior conservado), `09-ia/README.md`, inventario borrado |
 | 10-dic-2026 | Escrita `00-historia-y-evolucion.md` (XML → anotaciones, `javax` → `jakarta`, Security, resiliencia, Java) |
+| 10-dic-2026 | Rama `feature/architecture-diagrams-and-modern-java`: **`01-core-ioc-di` con diagramas UML (componentes, clases, 2 secuencias), tabla diagrama→código, "antes → ahora" y Java 21 aplicado** (15 pruebas). Plantilla para los demás proyectos |
 
 ## Qué sigue (cola de trabajo, un tema por sesión)
 | # | Tema | Resultado | Después se borra |
 |---|---|---|---|
 | 1 | `04-security` | ✅ hecho (10-dic): proyecto Boot 4.2 + READMEs | ✅ `spring-security/` borrado |
 | 2 | `03-data` | ✅ hecho (10-dic): `jpa-orders` con 9 pruebas; pizzería retirada | ✅ |
-| 3 | `01-core-ioc-di` (con AOP) | ✅ hecho (10-dic): 11 pruebas; `spring-basic/` retirado | ✅ |
+| 3 | `01-core-ioc-di` (con AOP) | ✅ hecho (10-dic): 15 pruebas; `spring-basic/` retirado | ✅ |
 | 4 | `02-web-rest` | ✅ hecho (10-dic): 8 pruebas; `spring-boot-mvc/` y `spring-documentation/` retirados | ✅ |
 | 5 | `07-mensajeria-batch` | Kafka, AMQP, Batch | — |
 | 6 | `06-cloud` | 🟡 resiliencia y observabilidad ✅ (10-dic); faltan Gateway y Config Server | — |

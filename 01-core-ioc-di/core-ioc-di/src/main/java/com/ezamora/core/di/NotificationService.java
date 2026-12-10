@@ -24,4 +24,7 @@ public class NotificationService {
     public String viaPrimary(String m) { return primary.send(m); }
     public String viaSms(String m) { return sms.send(m); }
     public int channels() { return all.size(); }
+
+    /** Un mensaje por cada canal registrado: el contenedor entrega la lista, un stream la recorre. */
+    public List<String> broadcast(String m) { return all.stream().map(n -> n.send(m)).toList(); }
 }

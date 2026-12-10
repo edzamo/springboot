@@ -8,13 +8,17 @@ import java.math.BigDecimal;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.aop.support.AopUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
 class AopTests {
-    @Autowired PriceService prices;
-    @Autowired AspectLog log;
+    private final PriceService prices;
+    private final AspectLog log;
+
+    AopTests(PriceService prices, AspectLog log) {
+        this.prices = prices;
+        this.log = log;
+    }
 
     @BeforeEach void reset() { log.clear(); }
 
@@ -26,12 +30,13 @@ class AopTests {
     @Test
     void annotatedMethodIsIntercepted() {
         assertThat(prices.withTax(new BigDecimal("100"))).isEqualByComparingTo("115.00");
-        assertThat(log.calls()).containsExactly("withTax");
+        assertThat(log.methods()).containsExactly("withTax");
+        assertThat(log.calls().getLast().elapsed()).isPositive();   // getLast(): colecciones secuenciadas, Java 21
     }
 
     @Test
     void selfInvocationBypassesTheProxy() {
         prices.outer(new BigDecimal("100"));                                       // outer() llama a this.inner()
-        assertThat(log.calls()).isEmpty();                       // el aspecto NO corrió: misma trampa que con @Transactional
+        assertThat(log.methods()).isEmpty();                       // el aspecto NO corrió: misma trampa que con @Transactional
     }
 }

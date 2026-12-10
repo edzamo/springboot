@@ -26,4 +26,9 @@ class ConfigTests {
         runner.run(ctx -> assertThat(ctx).doesNotHaveBean(AuditTrail.class));
         runner.withPropertyValues("app.feature.audit=true").run(ctx -> assertThat(ctx).hasSingleBean(AuditTrail.class));
     }
+
+    @Test
+    void invalidPropertiesStopTheContext() {
+        runner.withPropertyValues("shop.max-items=0").run(ctx -> assertThat(ctx).hasFailed());   // fail-fast al arrancar
+    }
 }

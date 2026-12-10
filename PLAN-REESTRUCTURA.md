@@ -35,6 +35,13 @@ Navegar debe sentirse como aprender: **índice → tema → proyecto**.
 | Proyecto | `README.md` | Qué hace, versiones y cómo correrlo, **diagrama** (arquitectura y/o secuencia en Mermaid; UML de clases si hay dominio), tabla de endpoints o casos, **qué hay en cada archivo**, conceptos que practica, limitaciones a propósito y enlace a "antes → ahora" |
 Ningún proyecto se da por terminado sin su README. Referencia: [`04-security/`](04-security/).
 
+**Regla de diagramas (12-dic-2026): pocos, conceptuales, de junior a senior.**
+- **2 a 4 diagramas por proyecto, máximo ~10 cajas cada uno, uno por pregunta.** Si no cabe, se divide o se quita; no se dibuja todo.
+- Orden fijo: **1)** ejemplo mínimo y concreto ("¿quién crea a quién?", "¿por dónde viaja el dato?") que entiende un junior · **2)** cómo está armado (clases / componentes, con estereotipos Spring) para el mid · **3)** el flujo clave en secuencia (petición, transacción, token, evento…) para el senior/arquitecto.
+- Siempre se distingue **lo que gestiona el framework (beans, estructura)** de **lo que viaja (datos, DTO)**.
+- Cada diagrama termina en la tabla **"del diagrama al código"** (caja → clase real) y el proyecto tiene su **"Antes → ahora"**.
+- Si falta un ejercicio que muestre el flujo, se crea; si el diagrama no coincide con el código, se corrige el diagrama o se avisa.
+
 ## 1b. Consolidar y dónde viven las POCs (decisión del 10-dic-2026)
 - **Un proyecto por tema, no por clase.** Los talleres partidos en pasos (`OpenWebinar` 3.1, 3.3, 3.4…; `worshopOne`; "parte 1, parte 2…") se **funden en un solo proyecto** que recorre todo el temario. Los proyectos se nombran por el **tema o taller**, no por el número de clase.
 - **Una POC solo sobrevive como POC si es algo fuerte e independiente** (arquitectura propia, varios servicios, caso de negocio). Si no, **baja al estudio de su tema**: p. ej. la POC de Kafka pasa a `07-mensajeria-batch/` como el ejemplo de Kafka.

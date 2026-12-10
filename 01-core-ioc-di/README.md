@@ -5,7 +5,7 @@
 ## Proyectos
 | Proyecto | Qué hace | Estado |
 |---|---|---|
-| [`core-ioc-di/`](core-ioc-di/) | DI, scopes, ciclo de vida, `@Configuration`/`@Bean`, `@ConfigurationProperties`, `@Conditional`, AOP y proxies. **11 pruebas** | ✅ |
+| [`core-ioc-di/`](core-ioc-di/) | DI, scopes, ciclo de vida, `@Configuration`/`@Bean`, `@ConfigurationProperties`, `@Conditional`, AOP y proxies. **15 pruebas** | ✅ |
 
 Referencia: [`resumenSpringCore5.pdf`](resumenSpringCore5.pdf) (resumen de curso, conservado).
 

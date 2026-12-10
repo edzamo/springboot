@@ -1,5 +1,6 @@
 package com.ezamora.core.aop;
 
+import java.time.Duration;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
@@ -21,7 +22,7 @@ public class TimingAspect {
         try {
             return pjp.proceed();                          // ejecuta el método real
         } finally {
-            log.add(pjp.getSignature().getName());         // en real: métrica o log con (System.nanoTime() - start)
+            log.add(new AspectLog.Call(pjp.getSignature().getName(), Duration.ofNanos(System.nanoTime() - start)));
         }
     }
 }

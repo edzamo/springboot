@@ -8,15 +8,19 @@ import com.ezamora.core.lifecycle.LifecycleLog;
 import com.ezamora.core.scope.Ticket;
 import com.ezamora.core.scope.TicketMachine;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 @SpringBootTest
 class ScopeAndLifecycleTests {
-    @Autowired ApplicationContext ctx;
-    @Autowired TicketMachine machine;
+    private final ApplicationContext ctx;
+    private final TicketMachine machine;
+
+    ScopeAndLifecycleTests(ApplicationContext ctx, TicketMachine machine) {
+        this.ctx = ctx;
+        this.machine = machine;
+    }
 
     @Test
     void singletonIsTheSameInstance() {                       // scope por defecto
