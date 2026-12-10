@@ -1,7 +1,7 @@
 # Estado de la reestructura y mapa de repaso de Spring
 
 > **Para qué sirve:** cuando quieras volver a repasar Spring, **empieza aquí**. Te dice qué ya está hecho, qué falta aprender y dónde poner el foco. Se actualiza al cerrar cada tema.
-> Plan detallado y decisiones: [`PLAN-REESTRUCTURA.md`](PLAN-REESTRUCTURA.md) · Lo obsoleto: [`00-historia-y-evolucion.md`](00-historia-y-evolucion.md) · Versión base propuesta: **Spring Boot 4.x + Java 21** (confirmar en spring.io).
+> Plan detallado y decisiones: [`PLAN-REESTRUCTURA.md`](PLAN-REESTRUCTURA.md) · Lo obsoleto: [`00-historia-y-evolucion.md`](00-historia-y-evolucion.md) · Versión base: **Spring Boot 4.2.0 + Java 21** (4.2.0 es la última publicada en Maven Central al 10-dic-2026). Estándar de documentación: `PLAN` §1a.
 >
 > Leyenda: ✅ listo · 🟡 parcial / viejo, hay que rehacer · ❌ no existe aún · 🎯 foco recomendado
 
@@ -21,8 +21,8 @@
 |---|---|---|---|---|
 | Core, beans, DI | 🟡 | `spring-basic/` (32 proyectos viejos, XML) | 1 proyecto actual; AOP; `@ConfigurationProperties`. Historia: ya escrita | A |
 | Web / REST | 🟡 | `spring-boot-mvc/` (66), `spring-documentation/` (18) | 1 proyecto REST con validación, `ProblemDetail`, CORS, upload, OpenAPI | A |
-| Data (JPA) | ❌ | — (solo R2DBC en `spring-webflux/`) | **POC nueva**: JPA, transacciones, N+1, `@Embeddable`, paginación | A 🎯 |
-| Security | 🟡 | `spring-security/` (28, Boot 2.x) | 1 proyecto actual + repaso de anotaciones (ver `PLAN` §14.2) | A 🎯 |
+| Data (JPA) | 🟡 | `03-data/pizzeria-data-jpa` (app de curso, Boot viejo, **por revisar/migrar**) y R2DBC en `spring-webflux/` | Migrar la pizzería a Boot 4 o hacer POC nueva: JPA, transacciones, N+1, `@Embeddable`, paginación | A 🎯 |
+| Security | ✅ base / ⏳ ampliar | [`04-security/`](04-security/) (`security-jwt`, Boot 4.2, 7 pruebas) | Usuarios en BD, OAuth2 login, Authorization Server, filtro JWT propio | A 🎯 |
 | Testing | 🟡 | disperso | Slices, MockMvc, Testcontainers, `StepVerifier` | A |
 | Validation | 🟡 | básica | `@Constraint` propios, grupos | A |
 | Config (`@Value`, perfiles, Config Server) | 🟡 | disperso | Repasar | A |
@@ -50,12 +50,14 @@ Leyenda de prioridad: **A** se pide casi siempre · **B** según el área · **C
 | 10-dic-2026 | Inventario de 217 proyectos (`inventario-fase0.csv`) |
 | 10-dic-2026 | **Borrados 38 proyectos** (pares *Base* con su *Completo*) y 3 carpetas de Eclipse: **1.521 archivos** menos |
 | 10-dic-2026 | Movidas: `spring-ia/` → `09-ia/`, `spring-cloud/` → `06-cloud-microservicios/`, `spring-learn-poc/` → `pocs/` (enlaces del README actualizados) |
+| 10-dic-2026 | **`04-security/security-jwt`** creado (Boot 4.2.0, Java 21, 7 pruebas en verde) con README de tema y de proyecto (diagramas Mermaid); `spring-security/` retirado |
+| 10-dic-2026 | Rescatados del borrado de `spring-security/` (eran apps aparte): `pizzeria-data-jpa` → `03-data/`, `PocEcommerce` → `pocs/`, PDF de seguridad → `04-security/`. **Lección:** inspeccionar la carpeta completa antes de retirarla |
 | 10-dic-2026 | Escrita `00-historia-y-evolucion.md` (XML → anotaciones, `javax` → `jakarta`, Security, resiliencia, Java) |
 
 ## Qué sigue (cola de trabajo, un tema por sesión)
 | # | Tema | Resultado | Después se borra |
 |---|---|---|---|
-| 1 | `04-security` | 1 proyecto Boot 4 + README de anotaciones | `spring-security/` (28) |
+| 1 | `04-security` | ✅ hecho (10-dic): proyecto Boot 4.2 + READMEs | ✅ `spring-security/` borrado |
 | 2 | `03-data` | POC nueva de JPA | — |
 | 3 | `01-core-ioc-di` (con AOP) | 1 proyecto + repaso | `spring-basic/` (32) |
 | 4 | `02-web-rest` | 1 proyecto REST | `spring-boot-mvc/` (66) y `spring-documentation/` (18) |
@@ -68,7 +70,7 @@ Leyenda de prioridad: **A** se pide casi siempre · **B** según el área · **C
 > **Regla:** una carpeta vieja se borra **solo cuando su reemplazo ya existe y compila**. Mientras tanto sigue como referencia.
 
 ## Decisiones pendientes
-- [ ] Versión base (Boot 4.x + Java 21): confirmar la última estable.
+- [x] Versión base: Boot 4.2.0 + Java 21 (confirmada).
 - [ ] POCs en `pocs/`: ¿cuáles usas de verdad? (Oauth2AutenticationServer, back-end-cuenta-bancaria, billing-security, conference-demo, demoKafka, patient-data)
 - [ ] ¿Qué es "Create Hub" en tu lista de proyectos de spring.io?
 - [ ] PDFs de resumen (`resumenSpringBoot5.pdf`, `resumenSprinCore5.pdf`): ¿se conservan?

@@ -26,12 +26,22 @@
 
 ---
 
+## 1a. Estándar de documentación (regla de todo el repo)
+Navegar debe sentirse como aprender: **índice → tema → proyecto**.
+| Nivel | Archivo | Debe incluir |
+|---|---|---|
+| Repo | `README.md` + [`ESTADO.md`](ESTADO.md) | Mapa de carpetas y qué falta / dónde poner foco |
+| Tema (`NN-tema/`) | `README.md` | Qué proyectos hay, **conceptos y anotaciones clave**, qué está cubierto y qué pendiente |
+| Proyecto | `README.md` | Qué hace, versiones y cómo correrlo, **diagrama** (arquitectura y/o secuencia en Mermaid; UML de clases si hay dominio), tabla de endpoints o casos, **qué hay en cada archivo**, conceptos que practica, limitaciones a propósito y enlace a "antes → ahora" |
+Ningún proyecto se da por terminado sin su README. Referencia: [`04-security/`](04-security/).
+
 ## 1. Reglas de decisión (valen para toda carpeta)
 | Si el proyecto… | Acción |
 |---|---|
 | Es el ejercicio **final** de un tema vigente | **Reconstruir en la versión actual** (Boot 4.x) con tests, y conservar |
 | Enseña algo que **cambió** (XML, `WebSecurityConfigurerAdapter`, `javax`, Hystrix…) | **Solo README**: tabla "antes → ahora" y un fragmento de código viejo. Sin proyecto |
 | Es un paso intermedio, un `Base` (el `Completo` ya lo contiene) o está duplicado | **Borrar** |
+| Se **reemplaza** por un proyecto nuevo que cubre el tema | Se borra al existir el reemplazo; lo que el nuevo **no** cubre queda anotado como *pendiente* en el README del tema, con el tag `pre-reestructura` como respaldo |
 | Es de IDE (Eclipse `Servers`, `RemoteSystemsTempFiles`, `.iml`) o un artefacto generado | **Borrar** (el `.gitignore` ya lo debe cubrir) |
 | Es una POC con valor real (negocio, Kafka, OAuth2 server) | **Migrar** si lo vas a usar; si no, README |
 

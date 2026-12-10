@@ -43,7 +43,7 @@ Key artifacts you'll be asked about in interviews:
 | **Spring Boot** | Auto-config, starters, embedded server | [`spring-boot-mvc/`](spring-boot-mvc/) |
 | **Spring MVC** | Servlet-based web layer (`@Controller`, REST) | [`spring-boot-mvc/`](spring-boot-mvc/), [`spring-documentation/`](spring-documentation/) |
 | **Spring Data** | Repository abstraction over JPA/Mongo/R2DBC | [`spring-webflux/springDataR2Dbc/`](spring-webflux/springDataR2Dbc/), [`pocs/`](pocs/) |
-| **Spring Security** | AuthN/AuthZ, JWT, OAuth2 | [`spring-security/`](spring-security/) |
+| **Spring Security** | AuthN/AuthZ, JWT, OAuth2 | [`04-security/`](04-security/) |
 | **Spring WebFlux** | Reactive, non-blocking web stack | [`spring-webflux/`](spring-webflux/) |
 | **Spring Cloud** | Microservice patterns (config, gateway, functions) | [`06-cloud-microservicios/`](06-cloud-microservicios/) |
 | **Spring + AI** | LLM/MCP integrations | [`09-ia/`](09-ia/) |
@@ -150,7 +150,7 @@ The stuff that actually gets asked, phrased the way it gets asked. Skim this sec
 - `@Transactional` defines the commit/rollback boundary; understand propagation (`REQUIRED`, `REQUIRES_NEW`) and isolation levels — see [§2](#2-interview-quick-reference-qa).
 - Same repository abstraction extends to MongoDB (`MongoRepository`) and reactive stores (`R2dbcRepository`) — see [§9](#9-reactive-stack-webflux-reactor--r2dbc).
 
-📂 [`pocs/back-end-cuenta-bancaria/`](pocs/back-end-cuenta-bancaria/), [`pocs/patient-data/`](pocs/patient-data/), [`spring-security/pizzeria-data-jpa-main/`](spring-security/pizzeria-data-jpa-main/)
+📂 [`pocs/back-end-cuenta-bancaria/`](pocs/back-end-cuenta-bancaria/), [`pocs/patient-data/`](pocs/patient-data/), [`03-data/pizzeria-data-jpa/`](03-data/pizzeria-data-jpa/)
 
 ---
 
@@ -162,7 +162,7 @@ The stuff that actually gets asked, phrased the way it gets asked. Skim this sec
 - **OAuth2:** delegated authorization — Authorization Server issues tokens, Resource Server validates them; see [§2](#2-interview-quick-reference-qa) for OAuth2 vs OIDC.
 - Password hashing via `PasswordEncoder` (BCrypt), never plain text.
 
-📂 [`spring-security/`](spring-security/) is a full numbered course, from a bare project (`00_ProyectoBase`) through Basic Auth → JWT (`16`-`22`) → OAuth2 (`28`-`33`). Each topic has a `...Base` (starting point) and `...Completo` (solution) pair.
+📂 [`04-security/`](04-security/) is a full numbered course, from a bare project (`00_ProyectoBase`) through Basic Auth → JWT (`16`-`22`) → OAuth2 (`28`-`33`). Each topic has a `...Base` (starting point) and `...Completo` (solution) pair.
 
 ---
 
@@ -202,7 +202,7 @@ The stuff that actually gets asked, phrased the way it gets asked. Skim this sec
 | [`spring-basic/`](spring-basic/) | Core Spring fundamentals — beans, component scanning, `@Autowired` — no Boot yet |
 | [`spring-boot-mvc/`](spring-boot-mvc/) | Boot + MVC basics: controllers, repositories, CRUD, Thymeleaf |
 | [`spring-documentation/`](spring-documentation/) | Guided, numbered course on REST API details: DTOs, error handling, CORS, file upload, Swagger |
-| [`spring-security/`](spring-security/) | Guided, numbered course on Security: Basic Auth → JWT → OAuth2, plus two standalone apps (`PocEcommerce`, `pizzeria-data-jpa-main`) |
+| [`04-security/`](04-security/) | Guided, numbered course on Security: Basic Auth → JWT → OAuth2, plus two standalone apps (`PocEcommerce`, `pizzeria-data-jpa-main`) |
 | [`spring-webflux/`](spring-webflux/) | Reactive stack: Reactor, WebFlux, R2DBC, reactive Mongo, RxJava, Kotlin — mixed sources (own labs + Pluralsight/Udemy courses) |
 | [`06-cloud-microservicios/`](06-cloud-microservicios/) | Spring Cloud Function |
 | [`pocs/`](pocs/) | Standalone proof-of-concepts: OAuth2 auth server, banking backend, billing/security, Kafka demo, patient data, conference demo |
@@ -218,7 +218,7 @@ The stuff that actually gets asked, phrased the way it gets asked. Skim this sec
 1. `spring-basic/` — IoC/DI without Boot, so the "magic" in step 2 makes sense.
 2. `spring-boot-mvc/` — see auto-configuration replace the manual wiring from step 1.
 3. `spring-documentation/` — work through the numbered lessons in order (each `NN_TopicBase` → try it yourself → compare against `NN_TopicCompleto`).
-4. `spring-security/` — same Base/Completo pattern, numbered end-to-end: Basic Auth → JWT → OAuth2.
+4. `04-security/` — same Base/Completo pattern, numbered end-to-end: Basic Auth → JWT → OAuth2.
 5. `spring-webflux/` — once blocking MVC + Security feel solid, contrast with the reactive model.
 6. `06-cloud-microservicios/`, `pocs/`, `09-ia/` — pick based on what a target job/interview emphasizes (microservices vs. general backend vs. AI).
 
