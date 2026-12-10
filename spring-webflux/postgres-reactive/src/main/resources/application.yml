@@ -1,9 +1,0 @@
-spring:
-  r2dbc:
-    url: r2dbc:postgresql://localhost:5432/db_r2dbc
-    username: postgres
-    password: admin
-
-springdoc:
-  swagger-ui:
-    path: /api

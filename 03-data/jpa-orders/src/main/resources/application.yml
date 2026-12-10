@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: jpa-orders
+  jpa:
+    open-in-view: false          # evita consultas "perezosas" accidentales desde la capa web
+    properties:
+      hibernate:
+        generate_statistics: true   # permite contar consultas en las pruebas

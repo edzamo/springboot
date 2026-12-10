@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: webflux-reactive
+  r2dbc:
+    url: r2dbc:h2:mem:///shop;DB_CLOSE_DELAY=-1
+  sql:
+    init:
+      mode: always

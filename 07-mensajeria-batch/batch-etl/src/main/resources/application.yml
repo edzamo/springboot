@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: batch-etl
+  batch:
+    job:
+      enabled: false          # no lanzar el job al arrancar: lo lanzan las pruebas o un scheduler
+    jdbc:
+      initialize-schema: always

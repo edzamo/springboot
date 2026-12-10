@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: modulith-shop
+  modulith:
+    events:
+      jdbc:
+        schema-initialization:
+          enabled: true          # crea la tabla donde se guardan los eventos publicados hasta que se procesan
