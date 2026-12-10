@@ -21,7 +21,7 @@
 |---|---|---|---|---|
 | Core, beans, DI | 🟡 | `spring-basic/` (32 proyectos viejos, XML) | 1 proyecto actual; AOP; `@ConfigurationProperties`. Historia: ya escrita | A |
 | Web / REST | 🟡 | `spring-boot-mvc/` (66), `spring-documentation/` (18) | 1 proyecto REST con validación, `ProblemDetail`, CORS, upload, OpenAPI | A |
-| Data (JPA) | 🟡 | `03-data/pizzeria-data-jpa` (app de curso, Boot viejo, **por revisar/migrar**) y R2DBC en `spring-webflux/` | Migrar la pizzería a Boot 4 o hacer POC nueva: JPA, transacciones, N+1, `@Embeddable`, paginación | A 🎯 |
+| Data (JPA) | ✅ base / ⏳ ampliar | [`03-data/`](03-data/) (`jpa-orders`, Boot 4.2, 9 pruebas) | Testcontainers + Flyway, `@Version`, Specification, Redis/caché | A |
 | Security | ✅ base / ⏳ ampliar | [`04-security/`](04-security/) (`security-jwt`, Boot 4.2, 7 pruebas) | Usuarios en BD, OAuth2 login, Authorization Server, filtro JWT propio | A 🎯 |
 | Testing | 🟡 | disperso | Slices, MockMvc, Testcontainers, `StepVerifier` | A |
 | Validation | 🟡 | básica | `@Constraint` propios, grupos | A |
@@ -52,13 +52,14 @@ Leyenda de prioridad: **A** se pide casi siempre · **B** según el área · **C
 | 10-dic-2026 | Movidas: `spring-ia/` → `09-ia/`, `spring-cloud/` → `06-cloud-microservicios/`, `spring-learn-poc/` → `pocs/` (enlaces del README actualizados) |
 | 10-dic-2026 | **`04-security/security-jwt`** creado (Boot 4.2.0, Java 21, 7 pruebas en verde) con README de tema y de proyecto (diagramas Mermaid); `spring-security/` retirado |
 | 10-dic-2026 | Rescatados del borrado de `spring-security/` (eran apps aparte): `pizzeria-data-jpa` → `03-data/`, `PocEcommerce` → `pocs/`, PDF de seguridad → `04-security/`. **Lección:** inspeccionar la carpeta completa antes de retirarla |
+| 10-dic-2026 | **`03-data/jpa-orders`** (Boot 4.2, 9 pruebas: N+1, transacciones, paginación, `@Embeddable`, auditoría). Regla nueva en `PLAN` §1b: consolidar por tema y POCs → estudio |
 | 10-dic-2026 | Escrita `00-historia-y-evolucion.md` (XML → anotaciones, `javax` → `jakarta`, Security, resiliencia, Java) |
 
 ## Qué sigue (cola de trabajo, un tema por sesión)
 | # | Tema | Resultado | Después se borra |
 |---|---|---|---|
 | 1 | `04-security` | ✅ hecho (10-dic): proyecto Boot 4.2 + READMEs | ✅ `spring-security/` borrado |
-| 2 | `03-data` | POC nueva de JPA | — |
+| 2 | `03-data` | ✅ hecho (10-dic): `jpa-orders` con 9 pruebas; pizzería retirada | ✅ |
 | 3 | `01-core-ioc-di` (con AOP) | 1 proyecto + repaso | `spring-basic/` (32) |
 | 4 | `02-web-rest` | 1 proyecto REST | `spring-boot-mvc/` (66) y `spring-documentation/` (18) |
 | 5 | `07-mensajeria-batch` | Kafka, AMQP, Batch | — |

@@ -35,6 +35,11 @@ Navegar debe sentirse como aprender: **índice → tema → proyecto**.
 | Proyecto | `README.md` | Qué hace, versiones y cómo correrlo, **diagrama** (arquitectura y/o secuencia en Mermaid; UML de clases si hay dominio), tabla de endpoints o casos, **qué hay en cada archivo**, conceptos que practica, limitaciones a propósito y enlace a "antes → ahora" |
 Ningún proyecto se da por terminado sin su README. Referencia: [`04-security/`](04-security/).
 
+## 1b. Consolidar y dónde viven las POCs (decisión del 10-dic-2026)
+- **Un proyecto por tema, no por clase.** Los talleres partidos en pasos (`OpenWebinar` 3.1, 3.3, 3.4…; `worshopOne`; "parte 1, parte 2…") se **funden en un solo proyecto** que recorre todo el temario. Los proyectos se nombran por el **tema o taller**, no por el número de clase.
+- **Una POC solo sobrevive como POC si es algo fuerte e independiente** (arquitectura propia, varios servicios, caso de negocio). Si no, **baja al estudio de su tema**: p. ej. la POC de Kafka pasa a `07-mensajeria-batch/` como el ejemplo de Kafka.
+- Lo que no entra en un proyecto consolidado se anota en el README del tema como *pendiente*; el código viejo queda en el tag `pre-reestructura`.
+
 ## 1. Reglas de decisión (valen para toda carpeta)
 | Si el proyecto… | Acción |
 |---|---|
