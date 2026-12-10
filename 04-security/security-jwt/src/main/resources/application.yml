@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: security-jwt
+
+app:
+  jwt:
+    ttl: 15m          # vida del token; corta a propósito
+    issuer: security-jwt-demo
+  cors:
+    allowed-origins: http://localhost:4200
