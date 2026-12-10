@@ -4,6 +4,8 @@
 
 A personal, hands-on library of Spring projects — organized as a **study hub for technical interviews** and a map to every deep-dive project in this repo. Read top to bottom for a fast refresher, or jump straight to a topic and follow the links into working code.
 
+> 🧭 **Repo en reestructura (dic-2026):** para saber qué está listo, qué falta y dónde poner el foco, empieza por [`ESTADO.md`](ESTADO.md). Lo obsoleto (XML, `javax`, `WebSecurityConfigurerAdapter`…) está en [`00-historia-y-evolucion.md`](00-historia-y-evolucion.md).
+
 > **How this README works:** each concept below is explained in 2-4 lines (interview-ready) and links to the folder(s) where you actually built it. Section 2 is the "I have an interview in an hour" speed-read; the rest is depth + code.
 
 ---
@@ -40,11 +42,11 @@ Key artifacts you'll be asked about in interviews:
 | **Spring Core / Beans** | IoC container, DI | [`spring-basic/`](spring-basic/) |
 | **Spring Boot** | Auto-config, starters, embedded server | [`spring-boot-mvc/`](spring-boot-mvc/) |
 | **Spring MVC** | Servlet-based web layer (`@Controller`, REST) | [`spring-boot-mvc/`](spring-boot-mvc/), [`spring-documentation/`](spring-documentation/) |
-| **Spring Data** | Repository abstraction over JPA/Mongo/R2DBC | [`spring-webflux/springDataR2Dbc/`](spring-webflux/springDataR2Dbc/), [`spring-learn-poc/`](spring-learn-poc/) |
+| **Spring Data** | Repository abstraction over JPA/Mongo/R2DBC | [`spring-webflux/springDataR2Dbc/`](spring-webflux/springDataR2Dbc/), [`pocs/`](pocs/) |
 | **Spring Security** | AuthN/AuthZ, JWT, OAuth2 | [`spring-security/`](spring-security/) |
 | **Spring WebFlux** | Reactive, non-blocking web stack | [`spring-webflux/`](spring-webflux/) |
-| **Spring Cloud** | Microservice patterns (config, gateway, functions) | [`spring-cloud/`](spring-cloud/) |
-| **Spring + AI** | LLM/MCP integrations | [`spring-ia/`](spring-ia/) |
+| **Spring Cloud** | Microservice patterns (config, gateway, functions) | [`06-cloud-microservicios/`](06-cloud-microservicios/) |
+| **Spring + AI** | LLM/MCP integrations | [`09-ia/`](09-ia/) |
 
 ---
 
@@ -148,7 +150,7 @@ The stuff that actually gets asked, phrased the way it gets asked. Skim this sec
 - `@Transactional` defines the commit/rollback boundary; understand propagation (`REQUIRED`, `REQUIRES_NEW`) and isolation levels — see [§2](#2-interview-quick-reference-qa).
 - Same repository abstraction extends to MongoDB (`MongoRepository`) and reactive stores (`R2dbcRepository`) — see [§9](#9-reactive-stack-webflux-reactor--r2dbc).
 
-📂 [`spring-learn-poc/back-end-cuenta-bancaria/`](spring-learn-poc/back-end-cuenta-bancaria/), [`spring-learn-poc/patient-data/`](spring-learn-poc/patient-data/), [`spring-security/pizzeria-data-jpa-main/`](spring-security/pizzeria-data-jpa-main/)
+📂 [`pocs/back-end-cuenta-bancaria/`](pocs/back-end-cuenta-bancaria/), [`pocs/patient-data/`](pocs/patient-data/), [`spring-security/pizzeria-data-jpa-main/`](spring-security/pizzeria-data-jpa-main/)
 
 ---
 
@@ -181,7 +183,7 @@ The stuff that actually gets asked, phrased the way it gets asked. Skim this sec
 - **Spring Cloud** provides microservice building blocks on top of Boot: externalized config (Config Server), service discovery, API gateway, circuit breakers, and **Spring Cloud Function** (portable, cloud-agnostic functions deployable as HTTP endpoints, message handlers, or serverless).
 - Interview framing: know *why* a monolith splits into services (independent deploys/scaling, team boundaries) and the cost it adds (network calls replace method calls, need for resilience patterns — retries, circuit breakers, timeouts).
 
-📂 [`spring-cloud/spring-cloud-function/`](spring-cloud/spring-cloud-function/)
+📂 [`06-cloud-microservicios/spring-cloud-function/`](06-cloud-microservicios/spring-cloud-function/)
 
 ---
 
@@ -189,7 +191,7 @@ The stuff that actually gets asked, phrased the way it gets asked. Skim this sec
 
 - Spring's newer surface for wiring LLMs into applications: reactive controllers calling model APIs, and **MCP (Model Context Protocol)** servers exposing app capabilities to AI agents.
 
-📂 [`spring-ia/demo/`](spring-ia/demo/) (WebFlux + image/song generation controllers), [`spring-ia/mcp-sprind-ia/`](spring-ia/mcp-sprind-ia/) (MCP server)
+📂 [`09-ia/demo/`](09-ia/demo/) (WebFlux + image/song generation controllers), [`09-ia/mcp-sprind-ia/`](09-ia/mcp-sprind-ia/) (MCP server)
 
 ---
 
@@ -202,9 +204,9 @@ The stuff that actually gets asked, phrased the way it gets asked. Skim this sec
 | [`spring-documentation/`](spring-documentation/) | Guided, numbered course on REST API details: DTOs, error handling, CORS, file upload, Swagger |
 | [`spring-security/`](spring-security/) | Guided, numbered course on Security: Basic Auth → JWT → OAuth2, plus two standalone apps (`PocEcommerce`, `pizzeria-data-jpa-main`) |
 | [`spring-webflux/`](spring-webflux/) | Reactive stack: Reactor, WebFlux, R2DBC, reactive Mongo, RxJava, Kotlin — mixed sources (own labs + Pluralsight/Udemy courses) |
-| [`spring-cloud/`](spring-cloud/) | Spring Cloud Function |
-| [`spring-learn-poc/`](spring-learn-poc/) | Standalone proof-of-concepts: OAuth2 auth server, banking backend, billing/security, Kafka demo, patient data, conference demo |
-| [`spring-ia/`](spring-ia/) | Spring + AI/LLM integrations, MCP server |
+| [`06-cloud-microservicios/`](06-cloud-microservicios/) | Spring Cloud Function |
+| [`pocs/`](pocs/) | Standalone proof-of-concepts: OAuth2 auth server, banking backend, billing/security, Kafka demo, patient data, conference demo |
+| [`09-ia/`](09-ia/) | Spring + AI/LLM integrations, MCP server |
 
 ---
 
@@ -218,7 +220,7 @@ The stuff that actually gets asked, phrased the way it gets asked. Skim this sec
 3. `spring-documentation/` — work through the numbered lessons in order (each `NN_TopicBase` → try it yourself → compare against `NN_TopicCompleto`).
 4. `spring-security/` — same Base/Completo pattern, numbered end-to-end: Basic Auth → JWT → OAuth2.
 5. `spring-webflux/` — once blocking MVC + Security feel solid, contrast with the reactive model.
-6. `spring-cloud/`, `spring-learn-poc/`, `spring-ia/` — pick based on what a target job/interview emphasizes (microservices vs. general backend vs. AI).
+6. `06-cloud-microservicios/`, `pocs/`, `09-ia/` — pick based on what a target job/interview emphasizes (microservices vs. general backend vs. AI).
 
 ---
 
@@ -240,7 +242,7 @@ A scan of this repo (dependencies + folder contents) against the full Spring sur
 | **Validation deep-dive** (custom `@Constraint`, group validation) | Beyond basic `@Valid`, interviewers sometimes probe custom validators | Only basic usage inside `spring-documentation/` |
 | **Testing reactive code** (`StepVerifier`) | The reactive-stack equivalent of MockMvc; comes up if you claim WebFlux experience | Not present despite having `spring-webflux/` |
 | **Virtual Threads (Java 21+) with Spring Boot 3.2+** | Increasingly asked as a modern alternative/complement to reactive for I/O-bound concurrency | Not present |
-| **Containerization/deployment** (Dockerfile, layered jars, GraalVM native image) | "How do you ship this" is a common closing question | Only `spring-learn-poc/mcp-sprind-ia`-adjacent project had a Dockerfile before recent deletions — worth a canonical example |
+| **Containerization/deployment** (Dockerfile, layered jars, GraalVM native image) | "How do you ship this" is a common closing question | Only `pocs/mcp-sprind-ia`-adjacent project had a Dockerfile before recent deletions — worth a canonical example |
 
 **Suggested next module to add**, in priority order for interview ROI: **(1) Testing** (it's the single most commonly-asked practical topic and touches every existing project), **(2) AOP** (cheap to add, and directly explains a mechanism you already use via `@Transactional`), **(3) Resilience4j + Gateway** (rounds out the Cloud story), **(4) Caching**, **(5) Observability/Actuator**.
 
